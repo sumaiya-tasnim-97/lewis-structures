@@ -3,19 +3,31 @@
 <head><meta name="google-site-verification" content="iSt2VUpPielV8KRuG00mFN3rzAzVPY44wRyYjjnhQkU" />
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lewis &amp; VSEPR Builder</title>
+<title>Molecular Structure and Geometry</title>
+<meta name="description" content="Interactive molecular structure and geometry practice: build Lewis structures step by step for 200+ molecules and ions, then find formal charges, resonance, VSEPR shapes in 3D, bond angles, polarity and hybridization.">
+<meta property="og:title" content="Molecular Structure and Geometry">
+<meta property="og:description" content="Interactive molecular structure and geometry practice: build Lewis structures step by step for 200+ molecules and ions, then find formal charges, resonance, VSEPR shapes in 3D, bond angles, polarity and hybridization.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sumaiya-tasnim-97.github.io/lewis-structures/">
+<link rel="canonical" href="https://sumaiya-tasnim-97.github.io/lewis-structures/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{--blue:#17708c;--mag:#ce2e7a;--ink:#15323a;--paper:#fbfaf7;--soft:#5d7278;--line:#e4e0d8;--sand:#f4f1ea;--good:#2f9e6f;--bad:#d4553b;--pi:#c08a2d;--gold:#b7791f}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.5;font-size:16px}
+  html{font-size:18.5px}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.5;font-size:18.5px}
+  @media (max-width:560px){html,body{font-size:17px}header .t{font-size:1.3rem}}
   header{background:var(--ink);color:#fff;padding:12px 20px}
   .hwrap{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
   header .k{font-family:"IBM Plex Mono";font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#9fc5d1}
-  header .t{font-family:"IBM Plex Serif";font-weight:600;font-size:1.1rem;margin-right:auto}
+  header .t{font-family:"IBM Plex Serif";font-weight:600;font-size:1.6rem;margin:0 auto 0 0;line-height:1.25}
   .wrap{max-width:1080px;margin:0 auto;padding:0 16px 70px}
+  .intro{margin:16px 0 0;font-size:.95rem;color:#3a5158;max-width:860px}
+  .intro h1{font-family:"IBM Plex Serif";font-weight:600;font-size:1.35rem;color:var(--ink);margin:0 0 4px}
+  .intro p{margin:0}
+  .intro a{color:var(--blue)}
 
   .pick{margin:16px 0 8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
   .pickbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -74,21 +86,21 @@
   .tally .sum b{color:#fff}
   .tally .sw{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
 
-  .sym{font-family:"IBM Plex Serif";font-weight:600;font-size:25px;fill:var(--ink)}
+  .sym{font-family:"IBM Plex Serif";font-weight:600;font-size:27px;fill:var(--ink)}
   .sym.faded{opacity:.32}
   .dot{fill:var(--ink)}
   .bond{stroke:var(--ink);stroke-width:2.2;stroke-linecap:round}
   .bond.sig{stroke:var(--blue);stroke-width:2.6}
   .bond.pib{stroke:var(--pi);stroke-width:2.6}
-  .fc{font-family:"IBM Plex Mono";font-size:12px;font-weight:600}
+  .fc{font-family:"IBM Plex Mono";font-size:14px;font-weight:600}
   .fc.neg{fill:var(--bad)} .fc.pos{fill:var(--blue)}
   .halo{fill:rgba(206,46,122,.10);stroke:var(--mag);stroke-width:1.6}
   .bphi{stroke:var(--blue);stroke-width:7;opacity:.22;stroke-linecap:round}
-  .lbl{font-family:"IBM Plex Mono";font-size:12px;font-weight:600}
+  .lbl{font-family:"IBM Plex Mono";font-size:14px;font-weight:600}
   .lbl.hyb{fill:var(--mag)}
   .dip{stroke:var(--bad);stroke-width:2;fill:none}
   .netdip{stroke:var(--good);stroke-width:3;fill:none}
-  .badge{font-family:"IBM Plex Mono";font-size:12.5px;font-weight:600;fill:var(--mag);letter-spacing:.02em}
+  .badge{font-family:"IBM Plex Mono";font-size:14px;font-weight:600;fill:var(--mag);letter-spacing:.02em}
   .foot{margin-top:26px;border-top:1px dashed var(--line);padding-top:12px;font-size:.82rem;color:var(--soft)}
 
   /* ---- inline panels (resonance, 3D) ---- */
@@ -121,8 +133,7 @@
 </head>
 <body>
 <header><div class="hwrap">
-  <span class="k">Lewis &amp; VSEPR Builder</span>
-  <span class="t">Chapters 9 &amp; 10 &middot; Overby &middot; <span id="countHdr">100 molecules</span></span>
+  <h1 class="t">Molecular Structure and Geometry</h1><span id="countHdr" hidden></span>
 </div></header>
 
 <div class="wrap">
@@ -250,7 +261,7 @@ var DATA = ALL.slice(0, BASE_N + RELEASED);
     return {s:s,e:e,ux:ux,uy:uy,deg:deg,segs:segs};}
   // place a text label near an atom: search directions x radii, avoid every obstacle, prefer 'pref'
   function placeLabel(box,t,cls,pref,g){var e=el("text",{x:0,y:0,"text-anchor":"middle","dominant-baseline":"central",class:cls});e.textContent=t;g.appendChild(e);
-    var bb=e.getBBox(),lw=bb.width/2+1.5,lh=5.5,best=null,bs=1e9;
+    var bb=e.getBBox(),lw=bb.width/2+1.5,lh=Math.max(5.5,bb.height*0.36),best=null,bs=1e9;
     for(var a=-180;a<180;a+=10){for(var ex=0;ex<=45;ex+=3){
       var r0=rayExit(box,a)+rayExit({hw:lw,hh:lh},a)+3+ex,x=box.x+Math.cos(rad(a))*r0,y=box.y+Math.sin(rad(a))*r0;
       if(x-lw<3||x+lw>W-3||y-lh<TOP||y+lh>H-3)continue;
